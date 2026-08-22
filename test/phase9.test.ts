@@ -5,6 +5,7 @@ import test from "node:test";
 import { publishedCourses } from "../src/data/courses.ts";
 import { courseMedia } from "../src/data/media.ts";
 import { coursesToFeatureCollection } from "../src/lib/course-geojson.ts";
+import { courseRegionFor, courseRegions } from "../src/lib/course-regions.ts";
 
 test("map cluster input contains one valid point per published course", () => {
   const collection = coursesToFeatureCollection(publishedCourses);
@@ -31,4 +32,11 @@ test("Discover uses bounded geographic chapters without pagination or infinite l
   assert.match(source, /The Green atlas/);
   assert.match(source, /chapterFor/);
   assert.doesNotMatch(source, /paginate|catalogue-pagination|IntersectionObserver|infinite|Show All/i);
+});
+
+test("geographic atlas assigns every course to one non-empty region", () => {
+  const assigned = publishedCourses.map(courseRegionFor);
+  assert.equal(assigned.length, 50);
+  assert.ok(assigned.every((region) => courseRegions.includes(region)));
+  for (const region of courseRegions) assert.ok(assigned.includes(region), `${region} is empty`);
 });
