@@ -20,12 +20,14 @@ test("published media records have complete local rights data and bounded files"
     assert.ok(media.attribution && media.creator && media.license && media.licenseUrl && media.sourceUrl);
     const path = join(process.cwd(), "public", media.src);
     assert.ok(existsSync(path));
-    assert.ok(statSync(path).size <= 2_000_000, `${media.id} exceeds 2 MB`);
+    const actualSize = statSync(path).size;
+    assert.ok(actualSize <= 2_000_000, `${media.id} exceeds 2 MB`);
+    assert.equal(media.fileSize, actualSize, `${media.id} file-size registry drift`);
   }
 });
 
 test("Discover retains explicit pagination and no infinite loading", () => {
   const source = readFileSync(join(process.cwd(), "src/components/discover-catalogue.tsx"), "utf8");
-  assert.match(source, /paginate\(results,page,6\)/);
+  assert.match(source, /paginate\(results, page, 4\)/);
   assert.doesNotMatch(source, /IntersectionObserver|infinite|Show All/i);
 });
