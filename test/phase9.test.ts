@@ -26,8 +26,9 @@ test("published media records have complete local rights data and bounded files"
   }
 });
 
-test("Discover retains explicit pagination and no infinite loading", () => {
+test("Discover uses bounded geographic chapters without pagination or infinite loading", () => {
   const source = readFileSync(join(process.cwd(), "src/components/discover-catalogue.tsx"), "utf8");
-  assert.match(source, /paginate\(results, page, 4\)/);
-  assert.doesNotMatch(source, /IntersectionObserver|infinite|Show All/i);
+  assert.match(source, /The Green atlas/);
+  assert.match(source, /chapterFor/);
+  assert.doesNotMatch(source, /paginate|catalogue-pagination|IntersectionObserver|infinite|Show All/i);
 });
