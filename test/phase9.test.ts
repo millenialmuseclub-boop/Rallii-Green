@@ -30,8 +30,16 @@ test("published media records have complete local rights data and bounded files"
 test("Discover uses bounded geographic chapters without pagination or infinite loading", () => {
   const source = readFileSync(join(process.cwd(), "src/components/discover-catalogue.tsx"), "utf8");
   assert.match(source, /The Green atlas/);
-  assert.match(source, /chapterFor/);
+  assert.match(source, /courseRegionFor/);
+  assert.match(source, /getCourseMedia/);
   assert.doesNotMatch(source, /paginate|catalogue-pagination|IntersectionObserver|infinite|Show All/i);
+});
+
+test("documentary photography covers at least twenty-three exact course records", () => {
+  const published = courseMedia.filter((item) => item.status === "published");
+  assert.ok(published.length >= 23);
+  assert.equal(new Set(published.map((item) => item.courseSlug)).size, published.length);
+  assert.ok(published.every((item) => publishedCourses.some((course) => course.slug === item.courseSlug)));
 });
 
 test("geographic atlas assigns every course to one non-empty region", () => {
