@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.log
+*.tsbuildinfo
+.DS_Store
+local.db
+artifacts/
+tools/*.json
+
+.vercel
+.env*

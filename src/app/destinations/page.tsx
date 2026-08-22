@@ -1,0 +1,4 @@
+import { EditorialCover } from "@/components/editorial-cover";
+import { publishedDestinations } from "@/data/destinations";
+export const metadata = { title: "Destinations" };
+export default function DestinationsPage() { return <main className="screen shell"><header className="screen-intro"><p className="eyebrow">Destinations</p><h1>Build around the geography.</h1><p>Seven prepared places where the land explains the golf.</p></header><div className="editorial-index-grid">{publishedDestinations.map((destination) => <EditorialCover key={destination.slug} courseSlug={destination.courseSlugs[0]} href={`/destinations/${destination.slug}`} eyebrow="Destination" title={destination.name} description={destination.shortDescription} meta={`${destination.courseSlugs.length} courses`} />)}</div></main>; }

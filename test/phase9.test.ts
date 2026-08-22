@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+import { publishedCourses } from "../src/data/courses.ts";
+import { courseMedia } from "../src/data/media.ts";
+import { coursesToFeatureCollection } from "../src/lib/course-geojson.ts";
+
+test("map cluster input contains one valid point per published course", () => {
+  const collection = coursesToFeatureCollection(publishedCourses);
+  assert.equal(collection.features.length, publishedCourses.length);
+  assert.equal(new Set(collection.features.map((feature) => feature.properties.slug)).size, publishedCourses.length);
+  assert.ok(collection.features.every((feature) => feature.geometry.coordinates.every(Number.isFinite)));
+});
+
+test("published media records have complete local rights data and bounded files", () => {
+  const ids = new Set<string>();
+  for (const media of courseMedia.filter((item) => item.status === "published")) {
+    assert.ok(!ids.has(media.id)); ids.add(media.id);
+    assert.ok(media.attribution && media.creator && media.license && media.licenseUrl && media.sourceUrl);
+    const path = join(process.cwd(), "public", media.src);
+    assert.ok(existsSync(path));
+    assert.ok(statSync(path).size <= 2_000_000, `${media.id} exceeds 2 MB`);
+  }
+});
+
+test("Discover retains explicit pagination and no infinite loading", () => {
+  const source = readFileSync(join(process.cwd(), "src/components/discover-catalogue.tsx"), "utf8");
+  assert.match(source, /paginate\(results,page,6\)/);
+  assert.doesNotMatch(source, /IntersectionObserver|infinite|Show All/i);
+});

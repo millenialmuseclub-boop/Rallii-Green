@@ -1,0 +1,3 @@
+import assert from"node:assert/strict";import test from"node:test";import{paginate}from"../src/lib/pagination.ts";
+test("pagination is bounded and contains no duplicates",()=>{const source=Array.from({length:50},(_,i)=>i+1);const first=paginate(source,1,6);const ninth=paginate(source,9,6);assert.deepEqual(first.items,[1,2,3,4,5,6]);assert.equal(first.totalPages,9);assert.equal(ninth.items.length,2);assert.equal(new Set([...first.items,...paginate(source,2,6).items]).size,12)});
+test("invalid pages resolve safely",()=>{const source=[1,2,3];assert.equal(paginate(source,-4,2).page,1);assert.equal(paginate(source,99,2).page,2);assert.equal(paginate(source,Number.NaN,2).page,1)});
