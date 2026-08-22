@@ -35,11 +35,17 @@ test("Discover uses bounded geographic chapters without pagination or infinite l
   assert.doesNotMatch(source, /paginate|catalogue-pagination|IntersectionObserver|infinite|Show All/i);
 });
 
-test("documentary photography covers at least twenty-three exact course records", () => {
+test("documentary photography covers at least twenty-seven exact course records", () => {
   const published = courseMedia.filter((item) => item.status === "published");
-  assert.ok(published.length >= 23);
+  assert.ok(published.length >= 27);
   assert.equal(new Set(published.map((item) => item.courseSlug)).size, published.length);
   assert.ok(published.every((item) => publishedCourses.some((course) => course.slug === item.courseSlug)));
+});
+
+test("editorial pages share a photographic magazine cover", () => {
+  for (const file of ["src/app/destinations/[slug]/page.tsx", "src/app/collections/[slug]/page.tsx", "src/app/trips/[slug]/page.tsx"]) {
+    assert.match(readFileSync(join(process.cwd(), file), "utf8"), /MagazineHero/);
+  }
 });
 
 test("geographic atlas assigns every course to one non-empty region", () => {
