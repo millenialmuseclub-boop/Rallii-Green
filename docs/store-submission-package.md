@@ -60,4 +60,4 @@ Prepare the highest-resolution required iPhone and iPad sets in App Store Connec
 - Privacy: https://rallii-green.vercel.app/privacy
 - Support: https://rallii-green.vercel.app/support
 
-Before submission, replace the temporary repository-based support route with a verified monitored support email or form, and add the policy effective date and business/controller identity.
+Before submission, confirm the portfolio contact route is monitored, and add the policy effective date and business/controller identity. Public product surfaces must direct users to the Rallii portfolio, never the development repository.
