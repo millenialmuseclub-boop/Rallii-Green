@@ -35,9 +35,9 @@ test("Discover uses bounded geographic chapters without pagination or infinite l
   assert.doesNotMatch(source, /paginate|catalogue-pagination|IntersectionObserver|infinite|Show All/i);
 });
 
-test("documentary photography covers at least twenty-nine exact course records", () => {
+test("documentary photography covers at least thirty exact course records", () => {
   const published = courseMedia.filter((item) => item.status === "published");
-  assert.ok(published.length >= 29);
+  assert.ok(published.length >= 30);
   assert.equal(new Set(published.map((item) => item.courseSlug)).size, published.length);
   assert.ok(published.every((item) => publishedCourses.some((course) => course.slug === item.courseSlug)));
 });
